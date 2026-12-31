@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhe da Encomenda - MarketLocal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/stylesheets/superEncomendas.css">
+    <style>
+        /* Progress Stepper */
+        .order-steps { display: flex; align-items: center; gap: 0; overflow-x: auto; padding-bottom: 4px; }
+        .step { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 70px; }
+        .step-icon {
+            width: 36px; height: 36px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; font-weight: 700;
+            background: #e9ecef; color: #adb5bd; border: 2px solid #dee2e6;
+            transition: all 0.3s;
+        }
+        .step.done .step-icon { background: #198754; color: #fff; border-color: #198754; }
+        .step.active .step-icon { background: #fff; color: #198754; border-color: #198754; box-shadow: 0 0 0 3px rgba(25,135,84,.2); }
+        .step-label { font-size: 0.65rem; text-align: center; margin-top: 4px; color: #6c757d; font-weight: 500; }
+        .step.done .step-label, .step.active .step-label { color: #198754; font-weight: 700; }
+        .step-line { flex: 1; height: 2px; background: #dee2e6; min-width: 20px; }
+        .step-line.filled { background: #198754; }
+
+        /* Action card */
+        .action-card { border-left: 4px solid #198754; }
+        .action-card.waiting { border-left-color: #0d6efd; }
+        .action-card.done { border-left-color: #198754; }
+        .action-card.cancelled { border-left-color: #dc3545; }
+
+        /* State badge */
+        .estado-badge { font-size: 0.85rem; padding: 6px 14px; border-radius: 20px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">MarketLocal 🏪</a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-white me-3">Olá, <%= userName %></span>
+                <a href="/users/logout" class="btn btn-outline-light">Sair</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="fw-bold mb-1">Detalhe da Encomenda</h1>
+                <p class="text-muted mb-0">Loja: <strong><%= supermercado.nomeLoja %></strong></p>
+            </div>
+            <a href="/encomendas/supermercado" class="btn btn-outline-dark rounded-pill">Voltar às encomendas</a>
+        </div>
+
+        <% if (erro) { %>
+            <div class="alert alert-danger"><%= erro %></div>
+        <% } %>
+        <% if (sucesso) { %>
+            <div class="alert alert-success"><%= sucesso %></div>
+        <% } %>
+
+        <%
+            const isEntrega = encomenda.metodoEntrega === 'entrega';
+            const steps = isEntrega
+                ? ['pendente','aceite','em_preparacao','pronto','em_entrega','entregue']
+                : ['pendente','aceite','em_preparacao','pronto','entregue'];
+            const stepLabels = {
+                pendente: 'Pendente',
+                aceite: 'Aceite',
+                em_preparacao: 'Em preparação',
+                pronto: isEntrega ? 'Pronto p/ entrega' : 'Pronto p/ levantamento',
+                em_entrega: 'Em trânsito',
+                entregue: 'Entregue'
+            };
+            const currentIdx = steps.indexOf(encomenda.estado === 'cancelada' ? 'pendente' : encomenda.estado);
+        %>
+
+        <!-- Progress Stepper -->
+        <% if (encomenda.estado !== 'cancelada') { %>
+        <div class="card shadow-sm border-0 rounded-4 mb-4 p-4">
+            <div class="order-steps">
+                <% steps.forEach((step, i) => { %>
+                    <% const isDone = i < currentIdx; const isActive = i === currentIdx; %>
+                    <div class="step <%= isDone ? 'done' : (isActive ? 'active' : '') %>">
+                        <div class="step-icon">
+                            <% if (isDone) { %><i class="bi bi-check-lg"></i>
+                            <% } else { %><%= i + 1 %><% } %>
+                        </div>
+                        <div class="step-label"><%= stepLabels[step] %></div>
+                    </div>
+                    <% if (i < steps.length - 1) { %>
+                        <div class="step-line <%= i < currentIdx ? 'filled' : '' %>"></div>
+                    <% } %>
+                <% }) %>
+            </div>
+        </div>
+        <% } %>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <!-- Produtos -->
+                <div class="card shadow-sm border-0 rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-3">Produtos da Encomenda</h4>
+                        <% if (!encomenda.produtos || encomenda.produtos.length === 0) { %>
+                            <p class="text-muted mb-0">Sem produtos nesta encomenda.</p>
+                        <% } else { %>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Produto</th><th>Preço</th><th>Quantidade</th><th>Subtotal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% encomenda.produtos.forEach(item => { %>
+                                            <tr>
+                                                <td><%= item.nome %></td>
+                                                <td>€ <%= Number(item.preco).toFixed(2) %></td>
+                                                <td><%= item.quantidade %></td>
+                                                <td>€ <%= (Number(item.preco) * Number(item.quantidade)).toFixed(2) %></td>
+                                            </tr>
+                                        <% }) %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- Painel de Ação (context-aware) -->
+                <div class="card shadow-sm border-0 rounded-4 action-card
+                    <%= encomenda.estado === 'entregue' ? 'done' : encomenda.estado === 'cancelada' ? 'cancelled' : encomenda.estado === 'em_entrega' ? 'waiting' : '' %>">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-3">Atualizar Estado</h4>
+
+                        <% if (encomenda.estado === 'pendente') { %>
+                            <!-- Estado: Pendente → só botão Aceitar grande -->
+                            <p class="text-muted mb-3">Esta encomenda está a aguardar confirmação da loja.</p>
+                            <form method="POST" action="/encomendas/supermercado/<%= encomenda._id %>/aceitar">
+                                <button type="submit" class="btn btn-success btn-lg rounded-pill px-5 w-100 mb-2">
+                                    <i class="bi bi-check-circle-fill me-2"></i> Aceitar Encomenda
+                                </button>
+                            </form>
+                            <form method="POST" action="/encomendas/supermercado/<%= encomenda._id %>/estado">
+                                <input type="hidden" name="estado" value="cancelada">
+                                <button type="submit" class="btn btn-outline-danger w-100 rounded-pill" onclick="return confirm('Cancelar esta encomenda?')">
+                                    <i class="bi bi-x-circle me-1"></i> Cancelar Encomenda
+                                </button>
+                            </form>
+
+                        <% } else if (encomenda.estado === 'aceite') { %>
+                            <p class="text-muted mb-3">Encomenda aceite. Inicia a preparação quando estiveres pronto.</p>
+                            <div class="d-flex gap-2">
+                                <form method="POST" action="/encomendas/supermercado/<%= encomenda._id %>/estado" class="flex-grow-1">
+                                    <input type="hidden" name="estado" value="em_preparacao">
+                                    <button type="submit" class="btn btn-success w-100 rounded-pill">
+                                        <i class="bi bi-bag me-2"></i> Iniciar Preparação
+                                    </button>
+                                </form>
+                                <form method="POST" action="/encomendas/supermercado/<%= encomenda._id %>/estado">
+                                    <input type="hidden" name="estado" value="cancelada">
+                                    <button type="submit" class="btn btn-outline-danger rounded-pill" onclick="return confirm('Cancelar esta encomenda?')">Cancelar</button>
+                                </form>
+                            </div>
+
+                        <% } else if (encomenda.estado === 'em_preparacao') { %>
+                            <p class="text-muted mb-3">A preparar os produtos. Clica abaixo quando estiver tudo embalado.</p>
+                            <div class="d-flex gap-2">
+                                <form method="POST" action="/encomendas/supermercado/<%= encomenda._id %>/estado" class="flex-grow-1">
+                                    <input type="hidden" name="estado" value="pronto">
+                                    <button type="submit" class="btn btn-success w-100 rounded-pill">
+                                        <i class="bi bi-box-seam me-2"></i>
+                                        <%= isEntrega ? 'Pronto para recolha pelo estafeta' : 'Pronto para levantamento' %>
+                                    </button>
+                                </form>
+                                <form method="POST" action="/encomendas/supermercado/<%= encomenda._id %>/estado">
+                                    <input type="hidden" name="estado" value="cancelada">
+                                    <button type="submit" class="btn btn-outline-danger rounded-pill" onclick="return confirm('Cancelar esta encomenda?')">Cancelar</button>
+                                </form>
+                            </div>
+
+                        <% } else if (encomenda.estado === 'pronto' && !isEntrega) { %>
+                            <p class="text-muted mb-3">Encomenda pronta. Marca como entregue quando o cliente fizer o levantamento.</p>
+                            <form method="POST" action="/encomendas/supermercado/<%= encomenda._id %>/estado">
+                                <input type="hidden" name="estado" value="entregue">
+                                <button type="submit" class="btn btn-success w-100 rounded-pill">
+                                    <i class="bi bi-check2-all me-2"></i> Confirmar Levantamento
+                                </button>
+                            </form>
+
+                        <% } else if (encomenda.estado === 'pronto' && isEntrega) { %>
+                            <div class="d-flex align-items-center gap-3 py-2">
+                                <i class="bi bi-clock-history fs-2 text-primary"></i>
+                                <div>
+                                    <div class="fw-bold">A aguardar estafeta</div>
+                                    <div class="text-muted small">Um estafeta vai recolher brevemente a encomenda.</div>
+                                </div>
+                            </div>
+
+                        <% } else if (encomenda.estado === 'em_entrega') { %>
+                            <div class="d-flex align-items-center gap-3 py-2">
+                                <i class="bi bi-bicycle fs-2 text-primary"></i>
+                                <div>
+                                    <div class="fw-bold">Em trânsito</div>
+                                    <div class="text-muted small">O estafeta já recolheu e está a caminho do cliente.</div>
+                                </div>
+                            </div>
+
+                        <% } else if (encomenda.estado === 'entregue') { %>
+                            <div class="d-flex align-items-center gap-3 py-2">
+                                <i class="bi bi-check-circle-fill fs-2 text-success"></i>
+                                <div>
+                                    <div class="fw-bold text-success">Encomenda entregue</div>
+                                    <div class="text-muted small">Esta encomenda foi concluída com sucesso.</div>
+                                </div>
+                            </div>
+
+                        <% } else if (encomenda.estado === 'cancelada') { %>
+                            <div class="d-flex align-items-center gap-3 py-2">
+                                <i class="bi bi-x-circle-fill fs-2 text-danger"></i>
+                                <div>
+                                    <div class="fw-bold text-danger">Encomenda cancelada</div>
+                                    <div class="text-muted small">Esta encomenda foi cancelada.</div>
+                                </div>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo lateral -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0 rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">Resumo</h5>
+                        <p class="mb-2"><strong>ID:</strong> <span class="text-muted" style="font-size:0.8rem"><%= encomenda._id %></span></p>
+                        <p class="mb-2"><strong>Cliente:</strong> <%= encomenda.cliente?.nome || 'N/A' %></p>
+                        <p class="mb-2"><strong>Email:</strong> <a href="mailto:<%= encomenda.cliente?.email %>"><%= encomenda.cliente?.email || 'N/A' %></a></p>
+                        <% if (encomenda.cliente?.morada) { %>
+                        <p class="mb-2"><strong>Morada:</strong> <%= encomenda.cliente.morada %></p>
+                        <% } %>
+                        <p class="mb-2"><strong>Estado:</strong>
+                            <span class="badge
+                                <%= encomenda.estado === 'entregue' ? 'bg-success' :
+                                   encomenda.estado === 'cancelada' ? 'bg-danger' :
+                                   encomenda.estado === 'pendente' ? 'bg-warning text-dark' :
+                                   encomenda.estado === 'em_entrega' ? 'bg-primary' : 'bg-info text-dark' %>">
+                                <%= encomenda.estado.replace('_',' ') %>
+                            </span>
+                        </p>
+                        <p class="mb-2"><strong>Total:</strong> € <%= Number(encomenda.valorTotal).toFixed(2) %></p>
+                        <p class="mb-2"><strong>Entrega:</strong> <%= isEntrega ? 'Ao domicílio' : 'Levantamento em loja' %></p>
+                        <p class="mb-0"><strong>Data:</strong> <%= new Date(encomenda.createdAt || encomenda._id.getTimestamp()).toLocaleString('pt-PT') %></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registo Estafeta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheets/registo/registo-form.css">
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+                    <div class="card p-4 shadow border-warning" style="border-top: 5px solid;">
+                        <h3 class="text-center mb-4">Registo de Estafeta</h3>
+
+                        <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+                            <div class="alert alert-danger text-center">
+                                <%= errorMessage %>
+                            </div>
+                        <% } %>
+
+                        <form action="/users/registoEstafeta" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">Nome Completo</label>
+                                <input type="text" name="nome" class="form-control" placeholder="Ex: José Silva"
+                                    value="<%= old && old.nome ? old.nome : '' %>" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-control" placeholder="Ex: estafeta@exemplo.pt"
+                                    value="<%= old && old.email ? old.email : '' %>" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Telefone</label>
+                                <input type="text" name="telefone" class="form-control" placeholder="Ex: 9xxxxxxxx"
+                                    value="<%= old && old.telefone ? old.telefone : '' %>" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning w-100 py-2 shadow-sm">
+                                Registar como Estafeta
+                            </button>
+
+                            <div class="text-center mt-3">
+                                <a href="/users/login" class="text-decoration-none small text-muted">Já tem conta? Login</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+</body>
+</html>

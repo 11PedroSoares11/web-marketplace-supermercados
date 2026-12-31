@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entregues - MarketLocal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/stylesheets/estafeta/entregues.css">
+</head>
+<body>
+<%- include('../../partials/headerEstafeta') %>
+
+<div class="container py-4">
+    <div class="d-flex align-items-center mb-4">
+        <a href="/estafeta/menuEstafeta" class="btn btn-light rounded-circle me-3">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <h3 class="fw-bold m-0">Minhas Entregas</h3>
+    </div>
+
+    <% if (encomendas.length > 0) { %>
+        <div class="row">
+            <% encomendas.forEach(encomenda => { %>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card delivery-card h-100 p-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="fw-bold mb-0"><%= encomenda.supermercado.nomeLoja %></h5>
+                                <span class="badge bg-success">Entregue</span>
+                            </div>
+                            
+                            <p class="text-muted small mb-3">
+                                <i class="bi bi-person me-1"></i> <%= encomenda.cliente ? encomenda.cliente.nome : 'N/A' %><br>
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <%= encomenda.cliente && encomenda.cliente.morada ? encomenda.cliente.morada : 'Morada não disponível' %>
+                            </p>
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="badge-price text-success">
+                                    +<%= (encomenda.custoEntrega || 0).toFixed(2) %>
+                                </div>
+                                <small class="text-muted text-uppercase fw-bold" style="font-size: 0.7rem;">Ganho</small>
+                            </div>
+
+                            <div class="text-muted small">
+                                <i class="bi bi-check-circle-fill text-success me-1"></i>
+                                Entregue em <%= new Date(encomenda.createdAt || encomenda._id.getTimestamp()).toLocaleDateString('pt-PT') %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    <% } else { %>
+        <div class="text-center py-5 bg-light rounded-4 border border-dashed">
+            <i class="bi bi-journal-text fs-1 text-muted opacity-50"></i>
+            <p class="mt-3 text-muted">Ainda não realizou nenhuma entrega.</p>
+            <a href="/estafeta/disponiveis" class="btn btn-primary btn-sm rounded-pill mt-2">Procurar Entregas</a>
+        </div>
+    <% } %>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

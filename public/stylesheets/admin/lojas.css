@@ -1,0 +1,49 @@
+/* public/stylesheets/Admin/lojas.css */
+
+body { background-color: #f4f6f9; }
+
+/* Grid de Lojas */
+.shop-card {
+    border: none;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.shop-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+}
+
+/* Badge de Estado da Loja */
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.status-online { background-color: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
+.status-offline { background-color: #e74c3c; }
+
+/* Avatar da Loja */
+.shop-logo-circle {
+    width: 60px;
+    height: 60px;
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #0d6efd;
+    border: 1px solid #eee;
+}
+
+.btn-manage {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

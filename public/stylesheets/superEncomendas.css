@@ -1,0 +1,59 @@
+body {
+    background-color: #f4f7f6;
+}
+
+.card {
+    border-radius: 20px;
+}
+
+.table thead th {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn {
+    font-weight: 600;
+}
+
+.estado-badge {
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.estado-pendente {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.estado-aceite {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.estado-em_preparacao {
+    background-color: #cfe2ff;
+    color: #084298;
+}
+
+.estado-pronto {
+    background-color: #cff4fc;
+    color: #055160;
+}
+
+.estado-em_entrega {
+    background-color: #e2d9f3;
+    color: #5a3e85;
+}
+
+.estado-entregue {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.estado-cancelada {
+    background-color: #f8d7da;
+    color: #842029;
+}

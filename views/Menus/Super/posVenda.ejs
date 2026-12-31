@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venda em Caixa — <%= supermercado.nomeLoja %>
+    </title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/stylesheets/super/posVenda.css">
+</head>
+
+<body>
+
+    <nav class="pos-navbar">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/" class="brand">🏪 MarketLocal</a>
+            <span class="meta">Venda em Caixa — <strong>
+                    <%= supermercado.nomeLoja %>
+                </strong></span>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/pos/historico-vendas" class="btn btn-sm btn-outline-light"><i class="bi bi-clock-history"></i>
+                Histórico</a>
+            <a href="/users/menuSuper" class="btn btn-sm btn-outline-light"><i class="bi bi-grid"></i> Painel</a>
+            <a href="/users/logout" class="btn btn-sm btn-danger">Sair</a>
+        </div>
+    </nav>
+
+    <div class="pos-wrapper">
+        <div class="panel-left">
+            <% if (erro) { %>
+                <div class="pos-alert pos-alert-danger"><i class="bi bi-exclamation-triangle-fill"></i>
+                    <%= erro %>
+                </div>
+                <% } %>
+                    <% if (sucesso) { %>
+                        <div class="pos-alert pos-alert-success"><i class="bi bi-check-circle-fill"></i>
+                            <%= sucesso %>
+                        </div>
+                        <% } %>
+
+                            <div class="client-section">
+                                <h6><i class="bi bi-person-circle me-2"></i>Cliente</h6>
+                                <% if (cliente && cliente.novo===false) { %>
+                                    <div class="client-badge">
+                                        <div>
+                                            <div class="name">
+                                                <%= cliente.nome %>
+                                            </div>
+                                            <div class="email">
+                                                <%= cliente.email %>
+                                                    <%= cliente.telefone ? '· ' + cliente.telefone : '' %>
+                                            </div>
+                                        </div>
+                                        <form method="POST" action="/pos/limpar-cliente">
+                                            <button type="submit"
+                                                class="btn btn-sm btn-outline-secondary">Trocar</button>
+                                        </form>
+                                    </div>
+                                    <% } else if (cliente && cliente.novo==='naoEncontrado' ) { %>
+                                        <form method="POST" action="/pos/buscar-cliente" class="d-flex gap-2 mb-2">
+                                            <input type="email" name="email" class="form-control"
+                                                value="<%= cliente.email %>" required>
+                                            <button type="submit" class="btn btn-success">Pesquisar</button>
+                                        </form>
+                                        <div
+                                            class="alert alert-warning d-flex justify-content-between align-items-center">
+                                            <span>Email não encontrado.</span>
+                                            <form method="POST" action="/pos/mostrar-criar-cliente">
+                                                <button type="submit" class="btn btn-sm btn-warning">Registar
+                                                    Novo</button>
+                                            </form>
+                                        </div>
+                                        <% } else if (cliente && cliente.novo==='criar' ) { %>
+                                            <div class="new-client-form">
+                                                <h6>Registar novo cliente</h6>
+                                                <form method="POST" action="/pos/cliente/criar">
+                                                    <div class="row g-2">
+                                                        <div class="col-6"><input type="text" name="nome"
+                                                                class="form-control" placeholder="Nome" required></div>
+                                                        <div class="col-6"><input type="email" name="email"
+                                                                class="form-control" value="<%= cliente.email %>"
+                                                                required></div>
+                                                        <div class="col-6"><input type="text" name="nif"
+                                                                class="form-control" placeholder="NIF" required></div>
+                                                        <div class="col-6"><input type="text" name="telefone"
+                                                                class="form-control" placeholder="Telefone"></div>
+                                                        <div class="col-12"><input type="text" name="morada"
+                                                                class="form-control" placeholder="Morada"></div>
+                                                        <button type="submit" class="btn btn-warning mt-2 w-100">Criar e
+                                                            Selecionar</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <% } else { %>
+                                                <form method="POST" action="/pos/buscar-cliente" class="d-flex gap-2">
+                                                    <input type="email" name="email" class="form-control"
+                                                        placeholder="Pesquisar por email..." required>
+                                                    <button type="submit" class="btn btn-success">Pesquisar</button>
+                                                </form>
+                                                <% } %>
+                            </div>
+
+                            <div class="search-section">
+                                <form method="GET" action="/pos/venda-caixa" class="row g-2">
+                                    <div class="col-md-5"><input type="text" name="q" class="form-control"
+                                            placeholder="Produto..."></div>
+                                    <div class="col-md-4">
+                                        <select name="categoria" class="form-select">
+                                            <option value="">Todas as categorias</option>
+                                            <% categorias.forEach(cat=> { %>
+                                                <option value="<%= cat._id %>" <%=categoriaFiltro==String(cat._id)
+                                                    ? 'selected' : '' %>><%= cat.nome %>
+                                                </option>
+                                                <% }) %>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3"><button type="submit"
+                                            class="btn btn-success w-100">Filtrar</button></div>
+                                </form>
+                            </div>
+
+                            <div class="product-grid">
+                                <% produtos.forEach(produto=> { %>
+                                    <div
+                                        class="product-card <%= produto.stock === 0 ? 'out-of-stock' : '' %> shadow-sm">
+                                        <div class="prod-name">
+                                            <%= produto.nome %>
+                                        </div>
+                                        <div class="prod-stock small text-muted">Stock: <%= produto.stock %>
+                                        </div>
+                                        <div class="prod-price mt-2">€ <%= Number(produto.preco).toFixed(2) %>
+                                        </div>
+                                        <% if (produto.stock> 0) { %>
+                                            <form method="POST" action="/pos/carrinho/adicionar" class="qty-row mt-2">
+                                                <input type="hidden" name="productId" value="<%= produto._id %>">
+                                                <input type="number" name="quantidade" value="1" min="1"
+                                                    max="<%= produto.stock %>" class="form-control">
+                                                <button type="submit" class="btn-add">Add</button>
+                                            </form>
+                                            <% } %>
+                                    </div>
+                                    <% }) %>
+                            </div>
+                            <!-- Paginação -->
+                            <% if (totalPages > 1) { %>
+                                <div class="pagination-wrapper mt-4 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        Mostrando <%=
+                                            (currentPage - 1) * limit + 1
+                                        %> - <%=
+                                            Math.min(currentPage * limit, totalProdutos)
+                                        %> de <%= totalProdutos %> produtos
+                                    </div>
+                                    <div>
+                                        <nav>
+                                            <ul class="pagination pagination-sm mb-0">
+                                                <!-- Botão Anterior -->
+                                                <% if (currentPage > 1) { %>
+                                                    <li class="page-item">
+                                                        <a class="page-link" href="?page=<%= currentPage - 1 %><%= pesquisa ? '&q=' + encodeURIComponent(pesquisa) : '' %><%= categoriaFiltro ? '&categoria=' + encodeURIComponent(categoriaFiltro) : '' %>">
+                                                            Anterior
+                                                        </a>
+                                                    </li>
+                                                <% } else { %>
+                                                    <li class="page-item disabled"><span class="page-link">Anterior</span></li>
+                                                <% } %>
+
+                                                <%
+                                                    // Configuração: número máximo de páginas a mostrar
+                                                    const maxPagesToShow = 5;
+                                                    let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
+                                                    let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
+                                                    
+                                                    // Ajustar se o intervalo não atingir o máximo
+                                                    if (endPage - startPage + 1 < maxPagesToShow) {
+                                                        startPage = Math.max(1, endPage - maxPagesToShow + 1);
+                                                    }
+                                                    
+                                                    // Mostrar primeira página e "..." se necessário
+                                                    if (startPage > 1) { %>
+                                                        <li class="page-item">
+                                                            <a class="page-link" href="?page=1<%= pesquisa ? '&q=' + encodeURIComponent(pesquisa) : '' %><%= categoriaFiltro ? '&categoria=' + encodeURIComponent(categoriaFiltro) : '' %>">1</a>
+                                                        </li>
+                                                        <% if (startPage > 2) { %>
+                                                            <li class="page-item disabled"><span class="page-link">...</span></li>
+                                                        <% } %>
+                                                    <% } 
+                                                    
+                                                    // Páginas do intervalo
+                                                    for (let i = startPage; i <= endPage; i++) { 
+                                                        if (i === currentPage) { %>
+                                                            <li class="page-item active"><span class="page-link"><%= i %></span></li>
+                                                        <% } else { %>
+                                                            <li class="page-item">
+                                                                <a class="page-link" href="?page=<%= i %><%= pesquisa ? '&q=' + encodeURIComponent(pesquisa) : '' %><%= categoriaFiltro ? '&categoria=' + encodeURIComponent(categoriaFiltro) : '' %>"><%= i %></a>
+                                                            </li>
+                                                        <% } 
+                                                    }
+                                                    
+                                                    // Mostrar última página e "..." se necessário
+                                                    if (endPage < totalPages) { %>
+                                                        <% if (endPage < totalPages - 1) { %>
+                                                            <li class="page-item disabled"><span class="page-link">...</span></li>
+                                                        <% } %>
+                                                        <li class="page-item">
+                                                            <a class="page-link" href="?page=<%= totalPages %><%= pesquisa ? '&q=' + encodeURIComponent(pesquisa) : '' %><%= categoriaFiltro ? '&categoria=' + encodeURIComponent(categoriaFiltro) : '' %>"><%= totalPages %></a>
+                                                        </li>
+                                                    <% } 
+                                                %>
+
+                                                <!-- Botão Próxima -->
+                                                <% if (currentPage < totalPages) { %>
+                                                    <li class="page-item">
+                                                        <a class="page-link" href="?page=<%= currentPage + 1 %><%= pesquisa ? '&q=' + encodeURIComponent(pesquisa) : '' %><%= categoriaFiltro ? '&categoria=' + encodeURIComponent(categoriaFiltro) : '' %>">
+                                                            Próxima
+                                                        </a>
+                                                    </li>
+                                                <% } else { %>
+                                                    <li class="page-item disabled"><span class="page-link">Próxima</span></li>
+                                                <% } %>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>
+                            <% } %>
+        </div>
+
+        <div class="panel-right">
+            <div class="cart-header"><span>Carrinho</span> <span class="badge-count">
+                    <%= carrinho.length %>
+                </span></div>
+
+            <div class="cart-body">
+                <% if (carrinho.length===0) { %>
+                    <div class="cart-empty"><i class="bi bi-cart-x"></i>Vazio</div>
+                    <% } else { %>
+                        <% carrinho.forEach((item, idx)=> { %>
+                            <div class="cart-item">
+                                <div class="item-info">
+                                    <div class="item-name">
+                                        <%= item.nome %>
+                                    </div>
+                                    <div class="item-detail">
+                                        <%= item.quantidade %>x €<%= item.preco %>
+                                    </div>
+                                    <div class="item-subtotal">€<%= item.subtotal %>
+                                    </div>
+                                </div>
+                                <form method="POST" action="/pos/carrinho/remover/<%= idx %>">
+                                    <button type="submit" class="btn-remove-item">X</button>
+                                </form>
+                            </div>
+                            <% }) %>
+                                <% } %>
+            </div>
+
+            <div class="cart-footer">
+                <div class="total-row" id="taxa-entrega-row"
+                    style="display: none; font-size: 0.9em; color: #888; margin-bottom: 5px;">
+                    <span>Taxa de Entrega</span> <span>€ 3.00</span>
+                </div>
+                <div class="total-row"><span>Total</span> <span class="amount" id="display-total"
+                        data-basetotal="<%= total %>">€ <%= Number(total).toFixed(2) %></span>
+                </div>
+
+                <% const podeFinalizar=(cliente && !cliente.novo && carrinho.length> 0); %>
+
+                    <form method="POST" action="/pos/finalizar">
+                        <div class="mb-3">
+                            <div class="small text-muted text-uppercase mb-1">Serviço</div>
+                            <div class="d-flex gap-2">
+                                <input type="radio" id="entrega-loja" name="metodoEntrega" value="levantamento" checked
+                                    class="d-none">
+                                <label for="entrega-loja" class="flex-fill">
+                                    <div class="entrega-btn active" id="btn-loja"> Loja</div>
+                                </label>
+
+                                <input type="radio" id="entrega-casa" name="metodoEntrega" value="entrega"
+                                    class="d-none">
+                                <label for="entrega-casa" class="flex-fill">
+                                    <div class="entrega-btn" id="btn-casa">Casa</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="small text-muted text-uppercase mb-1">Pagamento</div>
+                            <div class="d-flex gap-2">
+                                <input type="radio" id="pagamento-dinheiro" name="metodoPagamento" value="dinheiro"
+                                    checked class="d-none">
+                                <label for="pagamento-dinheiro" class="flex-fill">
+                                    <div class="pagamento-btn active" id="btn-dinheiro"> Dinheiro</div>
+                                </label>
+
+                                <input type="radio" id="pagamento-cartao" name="metodoPagamento" value="cartao"
+                                    class="d-none">
+                                <label for="pagamento-cartao" class="flex-fill">
+                                    <div class="pagamento-btn" id="btn-cartao">Cartão</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-finalizar" <%=!podeFinalizar ? 'disabled' : '' %>>Finalizar
+                            Venda</button>
+                    </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Script para visual dos botões
+        function setupRadios(name, activeId, otherIds) {
+            document.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    // Reset todos os botões do grupo
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                        const btn = r.nextElementSibling.querySelector('div');
+                        if (btn) {
+                            btn.style.borderColor = "#444"; btn.style.color = "#888";
+                        }
+                    });
+                    // Ativar o selecionado
+                    const activeBtn = e.target.nextElementSibling.querySelector('div');
+                    if (activeBtn) {
+                        activeBtn.style.borderColor = "#2ecc71"; activeBtn.style.color = "#2ecc71";
+                    }
+
+                    if (name === 'metodoEntrega') {
+                        const totalEl = document.getElementById('display-total');
+                        const taxaRow = document.getElementById('taxa-entrega-row');
+                        if (totalEl && taxaRow) {
+                            const baseTotal = parseFloat(totalEl.getAttribute('data-basetotal')) || 0;
+                            if (e.target.value === 'entrega') {
+                                totalEl.innerText = '€ ' + (baseTotal + 3).toFixed(2);
+                                taxaRow.style.display = 'flex';
+                            } else {
+                                totalEl.innerText = '€ ' + baseTotal.toFixed(2);
+                                taxaRow.style.display = 'none';
+                            }
+                        }
+                    }
+                });
+            });
+        }
+        setupRadios('metodoEntrega');
+        setupRadios('metodoPagamento');
+    </script>
+</body>
+
+</html>

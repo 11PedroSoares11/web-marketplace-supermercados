@@ -1,0 +1,41 @@
+body {
+    background-color: #f4f7f6;
+}
+
+.card {
+    border-radius: 20px;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.form-control,
+.form-select,
+textarea {
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+.form-control:focus,
+.form-select:focus,
+textarea:focus {
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15);
+    border-color: #198754;
+}
+
+.table {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.table thead th {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn {
+    font-weight: 600;
+}

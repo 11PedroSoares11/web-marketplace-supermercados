@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encomendas - MarketLocal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/stylesheets/superEncomendas.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">MarketLocal 🏪</a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-white me-3">Olá, <%= userName %></span>
+                <a href="/users/logout" class="btn btn-outline-light">Sair</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="fw-bold mb-1">Encomendas</h1>
+                <p class="text-muted mb-0">Loja: <strong><%= supermercado.nomeLoja %></strong></p>
+            </div>
+            <a href="/users/menuSuper" class="btn btn-outline-dark rounded-pill">Voltar ao painel</a>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-4 mb-4">
+            <div class="card-body p-4">
+                <form method="GET" action="/encomendas/supermercado" class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label">Filtrar por estado</label>
+                        <select name="estado" class="form-select">
+                            <option value="">Todos</option>
+                            <option value="pendente" <%= estadoSelecionado === 'pendente' ? 'selected' : '' %>>Pendente</option>
+                            <option value="aceite" <%= estadoSelecionado === 'aceite' ? 'selected' : '' %>>Aceite</option>
+                            <option value="em_preparacao" <%= estadoSelecionado === 'em_preparacao' ? 'selected' : '' %>>Em preparação</option>
+                            <option value="em_entrega" <%= estadoSelecionado === 'em_entrega' ? 'selected' : '' %>>Em entrega</option>
+                            <option value="entregue" <%= estadoSelecionado === 'entregue' ? 'selected' : '' %>>Entregue</option>
+                            <option value="cancelada" <%= estadoSelecionado === 'cancelada' ? 'selected' : '' %>>Cancelada</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-success rounded-pill px-4">Filtrar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <% if (!encomendas || encomendas.length === 0) { %>
+            <div class="alert alert-info">Ainda não existem encomendas para esta loja.</div>
+        <% } else { %>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle bg-white shadow-sm rounded-4 overflow-hidden">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Estado</th>
+                            <th>Total</th>
+                            <th>Método de entrega</th>
+                            <th>Data</th>
+                            <th class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% encomendas.forEach(encomenda => { %>
+                            <tr>
+                                <td><%= encomenda._id %></td>
+                                <td>
+                                    <div class="fw-bold"><%= encomenda.cliente?.nome || 'N/A' %></div>
+                                    <small class="text-muted"><%= encomenda.cliente?.email || '' %></small>
+                                </td>
+                                <td>
+                                    <span class="badge estado-badge estado-<%= encomenda.estado %>">
+                                        <%= encomenda.estado %>
+                                    </span>
+                                </td>
+                                <td>€ <%= Number(encomenda.valorTotal).toFixed(2) %></td>
+                                <td><%= encomenda.metodoEntrega %></td>
+                                <td><%= new Date(encomenda.createdAt || encomenda._id.getTimestamp()).toLocaleString('pt-PT') %></td>
+                                <td class="text-end">
+                                    <% if (encomenda.estado === 'pendente') { %>
+                                        <form method="POST" action="/encomendas/supermercado/<%= encomenda._id %>/aceitar" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-success rounded-pill me-2">
+                                                Aceitar
+                                            </button>
+                                        </form>
+                                    <% } %>
+
+                                    <a href="/encomendas/supermercado/<%= encomenda._id %>" class="btn btn-sm btn-outline-success rounded-pill">
+                                        Ver detalhe
+                                    </a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </div>
+
+</body>
+</html>

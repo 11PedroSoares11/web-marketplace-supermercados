@@ -1,0 +1,48 @@
+  :root {
+      --market-green: #28a745;
+  }
+
+  body {
+      background-color: #f8faf9;
+      color: #1a1d23;
+      font-family: 'Inter', sans-serif;
+  }
+
+  .card-menu {
+      border: none;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+  }
+
+  .card-menu:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  }
+
+  .icon-box {
+      width: 60px;
+      height: 60px;
+      background: #e9f7ef;
+      color: var(--market-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 15px;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+  }
+
+  .btn-success {
+      background-color: var(--market-green);
+      border: none;
+  }
+
+  .fw-bold-dark {
+      font-weight: 700;
+      color: #1a1d23;
+  }

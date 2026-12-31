@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketLocal - O seu mercado online</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/stylesheets/menu.css">
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+        <div class="container">
+            <section class="hero-section text-center py-5">
+                <h1 class="hero-title display-4 fw-bold">O seu mercado local,<br><span class="text-success">agora
+                        online</span></h1>
+                <p class="hero-subtitle lead text-muted mx-auto" style="max-width: 700px;">
+                    Pesquise produtos, compare preços e faça encomendas nos supermercados mais próximos de si.
+                </p>
+
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a href="/users/registo"
+                        class="btn btn-success btn-lg rounded-pill fw-bold shadow-sm px-4">Registar</a>
+                    <a href="/users/login" class="btn btn-outline-secondary btn-lg rounded-pill fw-bold px-4">Login</a>
+                </div>
+            </section>
+
+            <div class="container my-5 py-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="fw-bold mb-4">O que é o <span class="text-success">MarketLocal</span>?</h2>
+                        <p class="lead text-muted">
+                            Nascemos da vontade de digitalizar o comércio de proximidade, unindo a conveniência da
+                            tecnologia à confiança dos produtos do bairro.
+                        </p>
+                        <p>
+                            O <strong>MarketLocal</strong> é uma plataforma que liga consumidores a todo o tipo de lojas
+                            locais, permitindo pesquisar produtos, comparar preços e fazer compras online com
+                            facilidade. Ao combinar tecnologia com a proximidade do comércio tradicional, oferece uma
+                            experiência simples, rápida e confiável, ao mesmo tempo que apoia os negócios da sua
+                            comunidade
+                        </p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm p-4">
+                                    <div class="text-success mb-2"><i class="bi bi-arrow-repeat fs-3"></i></div>
+                                    <h5 class="fw-bold">Economia Circular</h5>
+                                    <p class="small text-muted mb-0">Ao comprar aqui, o seu dinheiro fica na comunidade,
+                                        apoiando as famílias e os negócios da sua zona</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100 border-0 shadow-sm p-4">
+                                    <div class="text-success mb-2"><i class="bi bi-shield-check fs-3"></i></div>
+                                    <h5 class="fw-bold">Transparência</h5>
+                                    <p class="small text-muted mb-0">Valorizamos o que é nosso. Selecionamos os melhores
+                                        produtos junto dos fornecedores da sua zona</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-light py-5">
+            <div class="container text-center">
+                <h3 class="fw-bold mb-5">Como fazemos a magia acontecer</h3>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="step-number mb-3 mx-auto">1</div>
+                        <h5 class="fw-bold">Escolha o seu Local</h5>
+                        <p class="text-muted small px-3">Explore os supermercados e mercearias parceiras perto de si e
+                            encha o seu carrinho virtual.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="step-number mb-3 mx-auto">2</div>
+                        <h5 class="fw-bold">Preparação Dedicada</h5>
+                        <p class="text-muted small px-3">O lojista recebe o seu pedido e escolhe os melhores produtos,
+                            tal como faria para a sua própria família.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="step-number mb-3 mx-auto">3</div>
+                        <h5 class="fw-bold">Entrega em Minutos</h5>
+                        <p class="text-muted small px-3">Um estafeta da nossa rede recolhe a encomenda e leva-a até à
+                            sua porta com rapidez e segurança.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="py-4 text-center text-muted border-top">
+            <small>&copy; 2026 MarketLocal. Todos os direitos reservados.</small>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

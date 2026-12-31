@@ -1,0 +1,77 @@
+/* public/stylesheets/Admin/validacoes.css */
+
+body {
+    background-color: #f8faf9;
+}
+
+/* Títulos das Secções */
+.fw-bold-dark {
+    font-weight: 700;
+    color: #1a1d23;
+}
+
+.hero-title-admin {
+    padding-top: 40px;
+    margin-bottom: 30px;
+}
+
+/* Cards das Tabelas */
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    border-bottom: none;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Tabelas */
+.table thead {
+    background-color: #f1f3f5;
+}
+
+.table thead th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #495057;
+    padding: 12px 15px;
+}
+
+.table tbody td {
+    padding: 15px;
+    font-size: 0.95rem;
+}
+
+/* Botões Arredondados */
+.rounded-pill {
+    padding: 6px 16px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.btn-success.rounded-pill:hover {
+    box-shadow: 0 4px 10px rgba(25, 135, 84, 0.3);
+}
+
+.btn-danger.rounded-pill:hover {
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+}
+
+/* Estilo para nomes e emails */
+.fw-bold {
+    color: #2d3436;
+}
+
+.text-muted {
+    font-size: 0.85rem;
+}

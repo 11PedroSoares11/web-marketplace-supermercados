@@ -1,0 +1,80 @@
+/* Estilos para a Gestão de Utilizadores */
+
+body {
+    background-color: #f4f6f9;
+}
+
+/* Card Principal */
+.card-user-list {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom Search Bar */
+.search-wrapper {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 50px;
+    padding: 5px 15px;
+    transition: all 0.3s ease;
+}
+
+.search-wrapper:focus-within {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+    border-color: #0d6efd;
+}
+
+.search-wrapper input {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+/* Tabela Estilizada */
+.table thead th {
+    background-color: #fcfcfc;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: #8898aa;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem;
+}
+
+.table tbody tr {
+    transition: all 0.2s;
+}
+
+.table tbody tr:hover {
+    background-color: #fdfdfe;
+    transform: scale(1.002);
+}
+
+/* Badges de Estado */
+.badge-status {
+    padding: 6px 12px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.bg-active-subtle { background-color: #e6fffa; color: #00897b; }
+.bg-pending-subtle { background-color: #fffaf0; color: #d97706; }
+
+/* Botões de Ação */
+.action-btn {
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: all 0.2s;
+    border: 1px solid #eee;
+    background: white;
+}
+
+.btn-edit:hover { background-color: #e7f5ff; color: #228be6; border-color: #228be6; }
+.btn-delete:hover { background-color: #fff5f5; color: #fa5252; border-color: #fa5252; }

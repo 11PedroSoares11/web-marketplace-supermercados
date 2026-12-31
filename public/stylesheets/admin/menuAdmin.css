@@ -1,0 +1,65 @@
+/* public/css/admin.css */
+
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dashboard-wrapper {
+    padding-top: 3rem;
+    padding-bottom: 5rem;
+}
+
+/* Estilo dos Cards */
+.menu-card {
+    border: none;
+    border-radius: 25px;
+    background: #ffffff;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-decoration: none !important;
+    height: 100%;
+    display: block;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Círculos dos Ícones */
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2.2rem;
+}
+
+/* Cores Temáticas */
+.bg-validar {
+    background-color: #fff4e6;
+    color: #fd7e14;
+}
+
+.bg-users {
+    background-color: #e7f5ff;
+    color: #228be6;
+}
+
+.bg-stats {
+    background-color: #ebfbee;
+    color: #40c057;
+}
+
+.card-title {
+    color: #212529;
+    font-weight: 700;
+}
+
+/* Ajuste de transições para botões no Header */
+.transition-all {
+    transition: all 0.3s ease;
+}

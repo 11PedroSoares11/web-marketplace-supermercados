@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhe da Venda - MarketLocal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/stylesheets/superPOS.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">MarketLocal 🏪</a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-white me-3">Olá, <%= userName %></span>
+                <a href="/users/logout" class="btn btn-outline-light">Sair</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="fw-bold mb-1">Detalhe da Venda</h1>
+                <p class="text-muted mb-0">Loja: <strong><%= supermercado.nomeLoja %></strong></p>
+            </div>
+            <a href="/pos/historico-vendas" class="btn btn-outline-dark rounded-pill">Voltar ao histórico</a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-3">Itens da Venda</h4>
+
+                        <% if (!venda.produtos || venda.produtos.length === 0) { %>
+                            <p class="text-muted mb-0">Sem itens nesta venda.</p>
+                        <% } else { %>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Produto</th>
+                                            <th>Preço</th>
+                                            <th>Quantidade</th>
+                                            <th>Subtotal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% venda.produtos.forEach(item => { %>
+                                            <tr>
+                                                <td><%= item.nome %></td>
+                                                <td>€ <%= Number(item.preco).toFixed(2) %></td>
+                                                <td><%= item.quantidade %></td>
+                                                <td>€ <%= Number(item.subtotal).toFixed(2) %></td>
+                                            </tr>
+                                        <% }) %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">Resumo</h5>
+                        <p class="mb-2"><strong>ID:</strong> <%= venda._id %></p>
+                        <p class="mb-2"><strong>Cliente:</strong> <%= venda.cliente?.nome || 'N/A' %></p>
+                        <p class="mb-2"><strong>Email:</strong> <%= venda.cliente?.email || 'N/A' %></p>
+                        <p class="mb-2"><strong>Total:</strong> € <%= Number(venda.valorTotal).toFixed(2) %></p>
+                        <p class="mb-2"><strong>Estado:</strong> <%= venda.estado %></p>
+                        <p class="mb-2"><strong>Método:</strong> <%= venda.metodoEntrega %></p>
+                        <p class="mb-0"><strong>Data:</strong> <%= new Date(venda.createdAt || venda._id.getTimestamp()).toLocaleString('pt-PT') %></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

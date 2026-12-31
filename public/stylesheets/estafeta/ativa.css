@@ -1,0 +1,31 @@
+/* --- Estilo Entrega Ativa --- */
+.ativa-container .delivery-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+}
+
+/* Timeline estilo Google Maps */
+.ativa-container .route-timeline .checkpoint::after {
+    background: #fff;
+    border: 3px solid #34495e; /* Cinza escuro profissional */
+}
+
+.ativa-container .checkpoint.destination::after {
+    background: #e74c3c; /* Vermelho/Pin para o destino */
+    border-color: #fff;
+    box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.2);
+}
+
+.ativa-container .btn-success {
+    background: #198754;
+    padding: 1.2rem;
+    font-size: 1.1rem;
+    border-radius: 15px;
+    animation: pulse 2s infinite; /* Efeito para o estafeta não esquecer de clicar */
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}

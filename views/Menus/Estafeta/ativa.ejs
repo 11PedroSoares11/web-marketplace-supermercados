@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrega em Curso - MarketLocal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/stylesheets/estafeta/ativa.css">
+</head>
+<body>
+<%- include('../../partials/headerEstafeta') %>
+<div class="container py-4">
+    <div class="d-flex align-items-center mb-4">
+        <a href="/estafeta/menuEstafeta" class="btn btn-light rounded-circle me-3">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <h3 class="fw-bold m-0">Entrega em Curso</h3>
+    </div>
+
+    <% if (entrega) { %>
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="bg-warning p-3 text-center">
+                <span class="fw-bold text-uppercase small">Ação Necessária</span>
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-4">
+                    <label class="text-muted small text-uppercase fw-bold">Recolha em:</label>
+                    <h5 class="fw-bold"><%= entrega.supermercado.nomeLoja %></h5>
+                    <p class="text-muted"><%= entrega.supermercado.localizacao || 'Morada não disponível' %></p>
+                </div>
+
+                <div class="mb-4">
+                    <label class="text-muted small text-uppercase fw-bold">Entregar a:</label>
+                    <h5 class="fw-bold"><%= entrega.cliente.nome %></h5>
+                    <p class="text-muted"><%= entrega.cliente.morada || 'Morada não disponível' %></p>
+                </div>
+
+                <form action="/estafeta/atualizar-estado/<%= entrega._id %>" method="POST">
+                    <% if (entrega.estado === 'em_entrega') { %>
+                        <input type="hidden" name="novoEstado" value="entregue">
+                        <button type="submit" class="btn btn-success w-100 py-3 rounded-4 fw-bold">
+                            <i class="bi bi-check-circle-fill me-2"></i> Finalizar Entrega
+                        </button>
+                    <% } %>
+                </form>
+                
+                <a href="https://maps.google.com/?q=<%= encodeURIComponent(entrega.supermercado.localizacao || '') %>" target="_blank" class="btn btn-outline-secondary w-100 mt-2 rounded-4">
+                    <i class="bi bi-map me-2"></i> Ver Supermercado no Mapa
+                </a>
+                <a href="https://maps.google.com/?q=<%= encodeURIComponent(entrega.cliente.morada || '') %>" target="_blank" class="btn btn-outline-secondary w-100 mt-2 rounded-4">
+                    <i class="bi bi-map me-2"></i> Ver Cliente no Mapa
+                </a>
+            </div>
+        </div>
+    <% } else { %>
+        <div class="text-center py-5 bg-light rounded-4 border border-dashed">
+            <i class="bi bi-bicycle fs-1 text-muted opacity-50"></i>
+            <p class="mt-3 text-muted">Não tem nenhuma entrega ativa no momento.</p>
+            <a href="/estafeta/disponiveis" class="btn btn-primary btn-sm rounded-pill mt-2">Procurar Entregas</a>
+        </div>
+    <% } %>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

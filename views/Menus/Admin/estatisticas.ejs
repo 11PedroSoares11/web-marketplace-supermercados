@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estatísticas - MarketLocal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/stylesheets/admin/estatisticas.css">
+
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+        google.charts.load("current", { packages: ["corechart"] });
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            var data = google.visualization.arrayToDataTable([
+                ['Tipo', 'Quantidade'],
+                ['Clientes', parseInt('<%= stats.totalClientes %>')],
+                ['Estafetas', parseInt('<%= stats.totalEstafetas %>')],
+                ['Supermercados', parseInt('<%= stats.totalSupermercados %>')],
+                ['Administradores', parseInt('<%= stats.totalAdmins %>')]
+            ]);
+
+            var options = {
+                title: '',
+                pieHole: 0.5,
+                colors: ['#0d6efd', '#0dcaf0', '#ffc107', '#dc3545'],
+                chartArea: { left: 10, top: 10, width: '100%', height: '90%' },
+                legend: { position: 'labeled' },
+                pieSliceText: 'none'
+            };
+
+            var chart = new google.visualization.PieChart(document.getElementById('donutchart'));
+            chart.draw(data, options);
+        }
+    </script>
+</head>
+
+<body>
+    <%- include('../../partials/headerAdmin') %>
+
+        <div class="container mt-4">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/admin/menuAdmin" class="text-decoration-none">Dashboard</a>
+                    </li>
+                    <li class="breadcrumb-item active">Estatísticas</li>
+                </ol>
+            </nav>
+
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h3 class="fw-bold">Relatórios e Métricas <i class="bi bi-graph-up-arrow text-success"></i></h3>
+                    <p class="text-muted">Visão geral do desempenho do sistema MarketLocal.</p>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 text-center p-4">
+                        <i class="bi bi-people fs-1 text-primary mb-2"></i>
+                        <h2 class="fw-bold">
+                            <%= stats.totalUtilizadores %>
+                        </h2>
+                        <p class="text-muted mb-0">Utilizadores Totais</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 text-center p-4">
+                        <i class="bi bi-shop fs-1 text-warning mb-2"></i>
+                        <h2 class="fw-bold">
+                            <%= stats.totalSupermercados %>
+                        </h2>
+                        <p class="text-muted mb-0">Supermercados</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 text-center p-4">
+                        <i class="bi bi-bicycle fs-1 text-info mb-2"></i>
+                        <h2 class="fw-bold">
+                            <%= stats.totalEstafetas %>
+                        </h2>
+                        <p class="text-muted mb-0">Estafetas</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 text-center p-4">
+                        <i class="bi bi-hourglass-split fs-1 text-danger mb-2"></i>
+                        <h2 class="fw-bold">
+                            <%= stats.pendentes %>
+                        </h2>
+                        <p class="text-muted mb-0">Pendentes de Aprovação</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-pie-chart me-2 text-primary"></i>Distribuição por Tipo
+                        </h5>
+                        <div id="donutchart" style="width: 100%; height: 300px;"></div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-check2-circle me-2 text-success"></i>Estado das Contas
+                        </h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                Contas Ativas (validado)
+                                <span class="badge bg-success rounded-pill">
+                                    <%= stats.ativos %>
+                                </span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                Pendentes de aprovação
+                                <span class="badge bg-warning text-dark rounded-pill">
+                                    <%= stats.pendentes %>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

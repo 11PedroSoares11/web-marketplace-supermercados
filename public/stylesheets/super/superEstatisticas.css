@@ -1,0 +1,46 @@
+body {
+    background-color: #f4f7f6;
+}
+
+.stat-card {
+    border-radius: 20px;
+}
+
+.icon-box {
+    font-size: 2rem;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.summary-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #e9ecef;
+}
+
+.summary-label {
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.summary-value {
+    font-weight: 700;
+    color: #212529;
+}
+
+.table thead th {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn {
+    font-weight: 600;
+}

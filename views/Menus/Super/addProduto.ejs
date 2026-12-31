@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= editar ? 'Editar Produto' : 'Adicionar Produto' %> - MarketLocal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/stylesheets/superProdutos.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">MarketLocal 🏪</a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-white me-3">Olá, <%= userName %></span>
+                <a href="/users/logout" class="btn btn-outline-light">Sair</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="mb-4">
+            <h1 class="fw-bold"><%= editar ? 'Editar Produto' : 'Adicionar Produto' %></h1>
+            <p class="text-muted mb-0">Loja: <strong><%= supermercado.nomeLoja %></strong></p>
+        </div>
+
+        <% if (erro) { %>
+            <div class="alert alert-danger"><%= erro %></div>
+        <% } %>
+
+        <% if (sucesso) { %>
+            <div class="alert alert-success"><%= sucesso %></div>
+        <% } %>
+
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+                <form method="POST" action="<%= editar ? '/products/editar/' + produtoId : '/products/adicionar' %>">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Nome do produto</label>
+                            <input type="text" name="nome" class="form-control" value="<%= old.nome || '' %>" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Categoria</label>
+                            <select name="categoria" class="form-select" required>
+                                <option value="">Selecione</option>
+                                <% if (categorias && categorias.length > 0) { %>
+                                    <% categorias.forEach(cat => { %>
+                                        <option value="<%= cat._id %>" <%= old.categoria && old.categoria.toString() === cat._id.toString() ? 'selected' : '' %>><%= cat.nome %></option>
+                                    <% }) %>
+                                <% } else { %>
+                                    <option value="" disabled>Sem categorias disponíveis</option>
+                                <% } %>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Descrição</label>
+                            <textarea name="descricao" class="form-control" rows="4"><%= old.descricao || '' %></textarea>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Preço (€)</label>
+                            <input type="number" step="0.01" min="0" name="preco" class="form-control" value="<%= typeof old.preco !== 'undefined' ? old.preco : '' %>" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Stock</label>
+                            <input type="number" min="0" name="stock" class="form-control" value="<%= typeof old.stock !== 'undefined' ? old.stock : '' %>" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Imagem (URL)</label>
+                            <input type="text" name="imagem" class="form-control" value="<%= old.imagem || '' %>" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-success px-4 rounded-pill">
+                            <%= editar ? 'Guardar alterações' : 'Adicionar produto' %>
+                        </button>
+                        <a href="/products/meus-produtos" class="btn btn-outline-secondary rounded-pill">Ver meus produtos</a>
+                        <a href="/users/menuSuper" class="btn btn-outline-dark rounded-pill">Voltar ao painel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

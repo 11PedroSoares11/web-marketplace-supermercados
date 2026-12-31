@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerir Loja - MarketLocal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/stylesheets/superLoja.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">MarketLocal 🏪</a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-white me-3">Olá, <%= userName %></span>
+                <a href="/users/logout" class="btn btn-outline-light">Sair</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="mb-4">
+                    <h1 class="fw-bold">Gerir Loja</h1>
+                    <p class="text-muted mb-0">Atualiza os dados principais do teu supermercado.</p>
+                </div>
+
+                <% if (erro) { %>
+                    <div class="alert alert-danger"><%= erro %></div>
+                <% } %>
+
+                <% if (sucesso) { %>
+                    <div class="alert alert-success"><%= sucesso %></div>
+                <% } %>
+
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <form method="POST" action="/supermercado/gerir">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nome da Loja</label>
+                                    <input
+                                        type="text"
+                                        name="nomeLoja"
+                                        class="form-control"
+                                        value="<%= supermercado.nomeLoja || '' %>"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Localização</label>
+                                    <input
+                                        type="text"
+                                        name="localizacao"
+                                        class="form-control"
+                                        value="<%= supermercado.localizacao || '' %>"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Horário</label>
+                                    <input
+                                        type="text"
+                                        name="horario"
+                                        class="form-control"
+                                        value="<%= supermercado.horario || '' %>"
+                                        placeholder="Ex: 09:00 - 21:00"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Estado</label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        value="<%= supermercado.aprovado ? 'Aprovado' : 'Pendente de aprovação' %>"
+                                        disabled
+                                    >
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">Descrição</label>
+                                    <textarea
+                                        name="descricao"
+                                        class="form-control"
+                                        rows="5"
+                                        placeholder="Descrição da loja"
+                                    ><%= supermercado.descricao || '' %></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2 mt-4">
+                                <button type="submit" class="btn btn-success rounded-pill px-4">
+                                    Guardar alterações
+                                </button>
+                                <a href="/users/menuSuper" class="btn btn-outline-dark rounded-pill">
+                                    Voltar ao painel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0 rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-3">Resumo da Loja</h4>
+                        <p class="mb-2"><strong>Loja:</strong> <%= supermercado.nomeLoja %></p>
+                        <p class="mb-2"><strong>Localização:</strong> <%= supermercado.localizacao %></p>
+                        <p class="mb-2"><strong>Horário:</strong> <%= supermercado.horario %></p>
+                        <p class="mb-0"><strong>Total de produtos:</strong> <%= totalProdutos %></p>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">Atalhos</h5>
+                        <div class="d-grid gap-2">
+                            <a href="/products/adicionar" class="btn btn-success rounded-pill">Adicionar produto</a>
+                            <a href="/products/meus-produtos" class="btn btn-outline-success rounded-pill">Listar produtos</a>
+                            <a href="/users/menuSuper" class="btn btn-outline-dark rounded-pill">Voltar ao painel</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

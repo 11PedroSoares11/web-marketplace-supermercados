@@ -1,0 +1,31 @@
+/* --- Estilo Histórico --- */
+.historico-container .history-item {
+    transition: background 0.3s;
+    background: #fff;
+}
+
+.historico-container .history-item:hover {
+    background: #f1f8f5;
+}
+
+.historico-container .text-success {
+    font-family: 'Courier New', monospace; /* Estilo recibo/banco */
+    font-size: 1.1rem;
+}
+
+.historico-container .badge-id {
+    background: #f1f3f5;
+    color: #6c757d;
+    font-family: monospace;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.historico-container .card-resumo-ganhos {
+    background: #2d3436;
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}

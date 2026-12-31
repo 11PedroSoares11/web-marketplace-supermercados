@@ -1,0 +1,31 @@
+/* --- Estilo Ganhos --- */
+body {
+    background-color: #f8f9fa;
+}
+
+.stat-card {
+    border-radius: 16px;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.card-ganhos {
+    border-radius: 16px;
+    min-height: 250px;
+}
+
+#weekly_chart {
+    width: 100%;
+    height: 220px;
+}
+
+.text-uppercase-bold {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6c757d;
+}
